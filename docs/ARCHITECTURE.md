@@ -1,3 +1,9 @@
-# Ancient Babylonian Beru US Clock
+# How the clock works
 
-Ancient Babylonian clock and solar/historical conventions are provider-owned. Generic arithmetic, native resource ABI and temporal coordinate conversion are linked through the exact Common 1.19.81 submodule at a99ef676b0e43c7e645c81756e3fd38be0a54406. Preserve stronger provider-specific solar calculations until Common parity is verified. Offline native installation and model fixtures remain CI gates.
+The [entry points](../src/provider.cpp) expose immutable metadata and two callbacks. The provider validates input before calculating a reading. The [formatter](../src/format.hpp) measures the UTF-8 bytes before committing any output. A buffer needs the entire label plus its final zero byte. Failed calls preserve the previous buffer and length.
+
+[Clock rules](../src/clock.hpp) select the next visible transition from the supplied instant. Timers are positive integral milliseconds. All evaluation state is private to the call. There is no heap, file access, global locale or background polling thread.
+
+Calculate sunsets using the annual equation of time, declination, coordinates and a 0.833-degree horizon correction. Divide elapsed seconds since sunset into two-hour units and four-minute subdivisions. The timer checks the next subdivision, sunset and expiry of the oldest eligible event.
+
+[The ABI check](../tools/check-elf.sh) fails the build on unexpected exports, imports, shared libraries or startup hooks. The final Debian payload is extracted and tested again.

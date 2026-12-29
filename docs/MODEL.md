@@ -1,25 +1,19 @@
-# Babylonian-Ancient clock — model
+# Reading the Ancient Babylonian Beru US Clock
 
-**Stable ID:** `babylonian-ancient` · **Kind:** `clock`
+A beru is two ordinary hours and contains thirty ush. One ush is four ordinary minutes. The nominal 24-hour day contains twelve beru. The clock numbers the current beru from one and the ush within it from zero.
 
-## Defined behaviour
+At computed sunset the reading is beru 01, ush 00. One hour later it is beru 01, ush 15. After two hours it is beru 02, ush 00.
 
-Ancient Mesopotamian astronomical time: 12 fixed bēru per nominal 24-hour day, 30 UŠ per bēru (4 SI minutes per UŠ), counted from the most recent computed sunset. Actual sunset intervals vary; the count is not clamped. Requires a valid computed sunset as the daily origin.
+## Calculation
 
-**Historical interpretation:** bēru and UŠ elapsed from sunset.
+Calculate sunsets using the annual equation of time, declination, coordinates and a 0.833-degree horizon correction. Divide elapsed seconds since sunset into two-hour units and four-minute subdivisions. The timer checks the next subdivision, sunset and expiry of the oldest eligible event.
 
-**Fidelity boundary:** Reconstructed coarse measurement, not a named Babylonian civil-era/location chronology.
+## Limits
 
-This resource owns its clock rendering and next visible update boundary. The clock's display mode must not be confused with Common's elapsed-duration projection. Required location inputs must be validated, and unsupported solar events must not be fabricated. Model accuracy must not be overstated beyond this documented interpretation.
+The elapsed units are fixed. Real successive sunsets are not exactly 24 hours apart, so the display is not artificially clamped to twelve beru. Invalid coordinates fail. A missing solar origin produces N/A rather than invented time. The seconds toggle does not add finer subdivisions. Solar events are approximate. The solar model assumes an idealised sea-level horizon and standard depression. Local terrain and weather are not modelled.
 
-## Implementation status
+## Background
 
-This repository now contains its own clock provider implementation, regression fixtures, Makefile, and independent `.so` build. The Makefile offers release and packaging targets through pinned Common tooling; this does not establish that a GitHub release has already been published. The historical implementation in [Libraries/Common](https://github.com/Infiltrator-Projects/Libraries/tree/main/resources/temporal) remains available for comparison.
+Beru and ush are attested Mesopotamian astronomical time/distance units. The implemented sunset-origin reconstruction is a specified modern model, not a reconstruction of every Babylonian epoch, locality or instrument.
 
-## Source documentation
-
-[Calendar's clock model matrix](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md) · [Historical fidelity audit](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_HISTORICAL_FIDELITY.md) · [Runtime ABI](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md)
-
-## Source provenance
-
-The original Common 1.19.78 extraction is historical evidence. Current builds use the authoritative pinned Common submodule. See [source record](../SOURCE.md) and [recorded results](../VALIDATION-RESULTS.json). The operational model, worked examples and limitations are maintained in [GUIDE.json](GUIDE.json).
+The model is implemented in [clock.hpp](../src/clock.hpp) and checked separately in [reference.hpp](../tests/reference.hpp).

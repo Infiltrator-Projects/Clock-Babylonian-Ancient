@@ -1,6 +1,6 @@
 # Ancient Babylonian Beru US Clock · model
 
-[Complete reference](reference/README.md) · [Rebuild and test](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md)
+[Reference manual, reconstruction and verification (PDF)](GUIDE.pdf)
 
 Mesopotamian astronomical texts employ the bēru, often rendered double hour, and the UŠ, a time degree. The ideal day has twelve bēru or 360 UŠ. This dial chooses a sunset origin and numbers the current bēru from one. The projection is a specific modern interpretation of these units.
 

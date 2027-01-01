@@ -32,8 +32,8 @@
   ],
   "runtime_dependencies": [],
   "installed_files": [
-    "/System/Resources/Clocks/Ancient Babylonian Beru US Clock.so",
-    "/System/Resources/Documentation/Clock-Babylonian-Ancient.pdf"
+    "/System/Libraries/Clocks/Ancient Babylonian Beru US.so",
+    "/System/Resources/Manuals/Clocks/Ancient Babylonian Beru US.pdf"
   ],
   "source_origin": "8d60662114e3052380f6f88ad3cacd9732ae7131"
 }
